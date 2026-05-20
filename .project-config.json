@@ -1,0 +1,12 @@
+{
+  "build_command": "pnpm run build",
+  "capabilities": [],
+  "dev_command": "pnpm run dev",
+  "env_vars": {},
+  "experiments": null,
+  "name": "gentle_order_landing",
+  "path": "/home/ubuntu/gentle_order_landing",
+  "port": 3000,
+  "template_id": "web-static",
+  "test_command": "pnpm test"
+}
