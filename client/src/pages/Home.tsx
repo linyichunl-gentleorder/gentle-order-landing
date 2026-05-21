@@ -747,68 +747,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-20 md:py-28 bg-gradient-to-b from-cream/5 to-transparent">
-        <div className="container">
-          <div className="text-center mb-16 space-y-4">
-            <h2 className="text-slate-dark">Trusted by Industry Leaders</h2>
-            <p className="text-lg text-slate-medium max-w-2xl mx-auto">
-              Healthcare and education executives share how Gentle Order
-              transformed their operations
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Testimonial 1: Healthcare */}
-            <div className="bg-background border border-border rounded-lg p-8 space-y-6 hover:shadow-lg transition-shadow duration-300">
-              <div className="flex gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-teal text-teal" />
-                ))}
-              </div>
-              <p className="text-slate-medium leading-relaxed">
-                "Gentle Order didn't impose a rigid system on us. They took time
-                to understand our clinical workflows, then built an architecture
-                that felt natural to our teams. The 68% efficiency gain wasn't
-                just a number—it meant our nurses could spend more time with
-                patients."
-              </p>
-              <div className="border-t border-border pt-4">
-                <p className="font-accent font-semibold text-slate-dark">
-                  Dr. Sarah Chen
-                </p>
-                <p className="text-sm text-slate-medium">
-                  Chief Medical Information Officer, Regional Health Network
-                </p>
-              </div>
-            </div>
-
-            {/* Testimonial 2: Education */}
-            <div className="bg-background border border-border rounded-lg p-8 space-y-6 hover:shadow-lg transition-shadow duration-300">
-              <div className="flex gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-teal text-teal" />
-                ))}
-              </div>
-              <p className="text-slate-medium leading-relaxed">
-                "We were drowning in spreadsheets and disconnected systems. What
-                impressed us most was how Gentle Order involved our faculty and
-                staff in the design process. The 85% adoption rate proved that
-                when people feel heard, they embrace change."
-              </p>
-              <div className="border-t border-border pt-4">
-                <p className="font-accent font-semibold text-slate-dark">
-                  Prof. James Mitchell
-                </p>
-                <p className="text-sm text-slate-medium">
-                  Provost & Vice President, Major University System
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Enterprise Systems Showcase */}
       <section className="py-20 md:py-28 bg-slate-medium/5">
         <div className="container">
@@ -1009,7 +947,7 @@ export default function Home() {
                           value="saas"
                           className="text-cream hover:bg-teal/20"
                         >
-                          B2B SaaS
+                          B2B Solution
                         </SelectItem>
                         <SelectItem
                           value="fintech"
@@ -1326,7 +1264,7 @@ export default function Home() {
                     href="#"
                     className="hover:text-teal transition-colors duration-200"
                   >
-                    B2B SaaS
+                    B2B Solution
                   </a>
                 </li>
               </ul>
