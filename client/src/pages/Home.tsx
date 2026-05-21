@@ -1175,8 +1175,22 @@ export default function Home() {
       )}
 
       {/* Newsletter Section */}
-      <section className="py-20 md:py-28 bg-gradient-to-r from-teal/10 via-teal/5 to-transparent border-t border-teal/20">
-        <div className="container max-w-2xl">
+      <section className="relative py-20 md:py-28 overflow-hidden border-t border-teal/20">
+        {/* Animated background gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-dark/5 via-teal/8 to-slate-dark/10" />
+        {/* Decorative circles */}
+        <div className="absolute top-10 right-10 w-72 h-72 bg-teal/10 rounded-full blur-3xl opacity-40" />
+        <div className="absolute bottom-0 left-20 w-96 h-96 bg-teal/5 rounded-full blur-3xl opacity-30" />
+        {/* Grid pattern overlay */}
+        <div
+          className="absolute inset-0 opacity-5"
+          style={{
+            backgroundImage:
+              "linear-gradient(0deg, transparent 24%, rgba(0, 0, 0, .05) 25%, rgba(0, 0, 0, .05) 26%, transparent 27%, transparent 74%, rgba(0, 0, 0, .05) 75%, rgba(0, 0, 0, .05) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(0, 0, 0, .05) 25%, rgba(0, 0, 0, .05) 26%, transparent 27%, transparent 74%, rgba(0, 0, 0, .05) 75%, rgba(0, 0, 0, .05) 76%, transparent 77%, transparent)",
+            backgroundSize: "50px 50px",
+          }}
+        />
+        <div className="relative container max-w-2xl">
           <div className="space-y-6">
             <div className="space-y-3">
               <h2 className="text-slate-dark">
@@ -1190,7 +1204,7 @@ export default function Home() {
             </div>
 
             {newsletterSubmitted ? (
-              <div className="bg-teal/10 border border-teal/30 rounded-lg p-8 text-center space-y-4">
+              <div className="relative bg-gradient-to-br from-teal/15 to-teal/5 border border-teal/40 rounded-xl p-8 text-center space-y-4 shadow-lg backdrop-blur-sm">
                 <CheckCircle2 className="h-12 w-12 text-teal mx-auto" />
                 <div>
                   <h3 className="text-xl font-display font-bold text-slate-dark mb-2">
@@ -1205,20 +1219,20 @@ export default function Home() {
             ) : (
               <form
                 onSubmit={handleNewsletterSubmit}
-                className="flex flex-col sm:flex-row gap-3"
+                className="flex flex-col sm:flex-row gap-3 group"
               >
                 <Input
                   type="email"
                   value={newsletterEmail}
                   onChange={e => setNewsletterEmail(e.target.value)}
                   placeholder="your@company.com"
-                  className="flex-1 bg-white border-border text-slate-dark placeholder:text-slate-medium/50 focus:border-teal focus:ring-teal/20"
+                  className="flex-1 bg-white/80 backdrop-blur-sm border-2 border-teal/20 text-slate-dark placeholder:text-slate-medium/50 focus:border-teal focus:ring-teal/30 rounded-lg transition-all duration-300 hover:border-teal/40 hover:bg-white"
                   required
                 />
                 <Button
                   type="submit"
                   disabled={newsletterLoading}
-                  className="bg-teal hover:bg-teal/90 text-slate-dark font-accent font-semibold whitespace-nowrap"
+                  className="bg-gradient-to-r from-teal to-teal/80 hover:from-teal/90 hover:to-teal/70 text-slate-dark font-accent font-semibold whitespace-nowrap rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
                 >
                   {newsletterLoading ? (
                     <>
