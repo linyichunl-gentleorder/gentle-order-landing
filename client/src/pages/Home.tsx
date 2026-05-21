@@ -404,11 +404,12 @@ export default function Home() {
                 </div>
               </div>
               <h3 className="text-xl font-display font-bold text-slate-dark mb-3">
-                Enterprise Systems Architecture
+                Experience Architecture
               </h3>
               <p className="text-slate-medium">
-                Designing scalable, compliant, and multi-tiered digital
-                blueprints that align with your long-term technology roadmaps.
+                Designing scalable, frictionless, and human-centered
+                organizational blueprints that integrate UX strategy with
+                workflow redesign to drive long-term business transformation.
               </p>
             </div>
 
