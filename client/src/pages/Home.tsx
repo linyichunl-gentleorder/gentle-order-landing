@@ -17,6 +17,7 @@ import {
   Send,
   Star,
   ChevronUp,
+  Download,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
@@ -33,6 +34,11 @@ export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [showExitModal, setShowExitModal] = useState(false);
+  const [exitModalEmail, setExitModalEmail] = useState("");
+  const [exitModalIndustry, setExitModalIndustry] = useState("");
+  const [isExitModalSubmitting, setIsExitModalSubmitting] = useState(false);
+  const exitModalShownRef = useRef(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,6 +55,39 @@ export default function Home() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Exit-intent detection
+  useEffect(() => {
+    const handleMouseLeave = (e: MouseEvent) => {
+      if (e.clientY <= 0 && !exitModalShownRef.current && !showExitModal) {
+        setShowExitModal(true);
+        exitModalShownRef.current = true;
+      }
+    };
+
+    document.addEventListener("mouseleave", handleMouseLeave);
+    return () => document.removeEventListener("mouseleave", handleMouseLeave);
+  }, [showExitModal]);
+
+  const handleExitModalSubmit = async () => {
+    if (!exitModalEmail || !exitModalIndustry) {
+      toast.error("Please fill in all fields");
+      return;
+    }
+
+    setIsExitModalSubmitting(true);
+    try {
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      toast.success("Check your email for the whitepaper download link!");
+      setExitModalEmail("");
+      setExitModalIndustry("");
+      setShowExitModal(false);
+    } catch (error) {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsExitModalSubmitting(false);
+    }
+  };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -994,6 +1033,105 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Exit-Intent Modal */}
+      {showExitModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-in fade-in">
+          <div className="bg-background rounded-lg shadow-2xl max-w-md w-full mx-4 p-8 space-y-6 animate-in scale-in-95 fade-in">
+            {/* Close Button */}
+            <button
+              onClick={() => setShowExitModal(false)}
+              className="absolute top-4 right-4 p-2 hover:bg-slate-medium/10 rounded-lg transition-colors"
+              aria-label="Close modal"
+            >
+              <X className="h-5 w-5 text-slate-medium" />
+            </button>
+
+            {/* Modal Content */}
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <h3 className="text-2xl font-display font-bold text-slate-dark">
+                  Wait! 🎯
+                </h3>
+                <p className="text-sm text-slate-medium">
+                  Before you go, grab our free whitepaper on digital
+                  transformation in regulated industries.
+                </p>
+              </div>
+
+              <div className="bg-teal/10 border border-teal/30 rounded-lg p-4 flex gap-3">
+                <Download className="h-5 w-5 text-teal flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-accent font-semibold text-slate-dark text-sm">
+                    Free Digital Transformation Whitepaper
+                  </p>
+                  <p className="text-xs text-slate-medium mt-1">
+                    Industry-specific insights for healthcare & education
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Form */}
+            <div className="space-y-4">
+              <Input
+                type="email"
+                placeholder="Your email address"
+                value={exitModalEmail}
+                onChange={e => setExitModalEmail(e.target.value)}
+                className="bg-slate-medium/5 border-border"
+              />
+              <Select
+                value={exitModalIndustry}
+                onValueChange={setExitModalIndustry}
+              >
+                <SelectTrigger className="bg-slate-medium/5 border-border">
+                  <SelectValue placeholder="Select your industry" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="healthcare">Healthcare</SelectItem>
+                  <SelectItem value="education">Education</SelectItem>
+                  <SelectItem value="other">
+                    Other Regulated Industry
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Buttons */}
+            <div className="flex gap-3">
+              <Button
+                onClick={() => setShowExitModal(false)}
+                variant="outline"
+                className="flex-1"
+              >
+                No thanks
+              </Button>
+              <Button
+                onClick={handleExitModalSubmit}
+                disabled={isExitModalSubmitting}
+                className="flex-1 bg-teal hover:bg-teal/90 text-cream font-accent font-semibold"
+              >
+                {isExitModalSubmitting ? (
+                  <>
+                    <Zap className="h-4 w-4 mr-2 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Download className="h-4 w-4 mr-2" />
+                    Get Whitepaper
+                  </>
+                )}
+              </Button>
+            </div>
+
+            <p className="text-xs text-slate-medium text-center">
+              We respect your privacy. Unsubscribe anytime.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Back to Top Button */}
       {showBackToTop && (
