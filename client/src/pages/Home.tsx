@@ -18,6 +18,7 @@ import {
   Star,
   ChevronUp,
   Download,
+  Loader2,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
