@@ -21,13 +21,28 @@ export default function Home() {
             Gentle Order
           </div>
           <div className="hidden md:flex items-center gap-8">
-            <a href="#capabilities" className="text-sm font-accent font-medium hover:text-teal transition-colors duration-200">
+            <a
+              href="#capabilities"
+              className="text-sm font-accent font-medium hover:text-teal transition-colors duration-200"
+            >
               Capabilities
             </a>
-            <a href="#framework" className="text-sm font-accent font-medium hover:text-teal transition-colors duration-200">
+            <a
+              href="#framework"
+              className="text-sm font-accent font-medium hover:text-teal transition-colors duration-200"
+            >
               Framework
             </a>
-            <a href="#contact" className="text-sm font-accent font-medium hover:text-teal transition-colors duration-200">
+            <a
+              href="#case-studies"
+              className="text-sm font-accent font-medium hover:text-teal transition-colors duration-200"
+            >
+              Case Studies
+            </a>
+            <a
+              href="#contact"
+              className="text-sm font-accent font-medium hover:text-teal transition-colors duration-200"
+            >
               Contact
             </a>
           </div>
@@ -36,23 +51,42 @@ export default function Home() {
               Schedule Consultation
             </Button>
           </div>
-          <button 
+          <button
             className="md:hidden p-2 hover:bg-slate-medium/10 rounded-lg transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {mobileMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </button>
         </div>
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-border bg-background/98 backdrop-blur-sm">
             <div className="container py-4 space-y-3">
-              <a href="#capabilities" className="block text-sm font-accent font-medium hover:text-teal transition-colors py-2">
+              <a
+                href="#capabilities"
+                className="block text-sm font-accent font-medium hover:text-teal transition-colors py-2"
+              >
                 Capabilities
               </a>
-              <a href="#framework" className="block text-sm font-accent font-medium hover:text-teal transition-colors py-2">
+              <a
+                href="#framework"
+                className="block text-sm font-accent font-medium hover:text-teal transition-colors py-2"
+              >
                 Framework
               </a>
-              <a href="#contact" className="block text-sm font-accent font-medium hover:text-teal transition-colors py-2">
+              <a
+                href="#case-studies"
+                className="block text-sm font-accent font-medium hover:text-teal transition-colors py-2"
+              >
+                Case Studies
+              </a>
+              <a
+                href="#contact"
+                className="block text-sm font-accent font-medium hover:text-teal transition-colors py-2"
+              >
                 Contact
               </a>
               <Button className="w-full bg-teal hover:bg-teal/90 text-cream font-accent font-semibold">
@@ -65,35 +99,50 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden py-24 md:py-32">
-        <div className="absolute inset-0 opacity-20" style={{
-          backgroundImage: 'url(https://d2xsxph8kpxj0f.cloudfront.net/310519663324990872/AhzcG7fVv4NsLZDkJSqqxv/gentle-order-pattern-GoyiCvhonFxYQBLj9HSLnP.webp)',
-          backgroundSize: '400px 400px',
-        }}></div>
-        
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "url(https://d2xsxph8kpxj0f.cloudfront.net/310519663324990872/AhzcG7fVv4NsLZDkJSqqxv/gentle-order-pattern-GoyiCvhonFxYQBLj9HSLnP.webp)",
+            backgroundSize: "400px 400px",
+          }}
+        ></div>
+
         <div className="container relative z-10 grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <h1 className="text-slate-dark leading-tight">
-              Complex Ecosystems.<br />
+              Complex Ecosystems.
+              <br />
               <span className="text-teal">Frictionless Order.</span>
             </h1>
-            
+
             <p className="text-lg text-slate-medium max-w-lg">
-              We re-architect complex workflows and enterprise systems for Healthcare, EdTech, and regulated B2B sectors. Delivering robust systemic structure through high-adoption, human-centered design strategy.
+              We re-architect complex workflows and enterprise systems for
+              Healthcare, EdTech, and regulated B2B sectors. Delivering robust
+              systemic structure through high-adoption, human-centered design
+              strategy.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button size="lg" className="bg-teal hover:bg-teal/90 text-cream font-accent font-semibold group shadow-lg hover:shadow-xl transition-all duration-200 active:scale-95">
+              <Button
+                size="lg"
+                className="bg-teal hover:bg-teal/90 text-cream font-accent font-semibold group shadow-lg hover:shadow-xl transition-all duration-200 active:scale-95"
+              >
                 Request System Audit
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button size="lg" variant="outline" className="border-slate-medium text-slate-dark hover:bg-slate-medium/10 font-accent font-semibold transition-all duration-200">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-slate-medium text-slate-dark hover:bg-slate-medium/10 font-accent font-semibold transition-all duration-200"
+              >
                 Learn Our Approach
               </Button>
             </div>
           </div>
-          
+
           <div className="relative h-96 md:h-full">
-            <img 
+            <img
               src="https://d2xsxph8kpxj0f.cloudfront.net/310519663324990872/AhzcG7fVv4NsLZDkJSqqxv/hero-architectural-network-PFhVAktEQZiw6V8qwnuBQH.webp"
               alt="Architectural Network Visualization"
               className="w-full h-full object-cover rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300"
@@ -108,15 +157,21 @@ export default function Home() {
           <div className="max-w-3xl mx-auto text-center space-y-8">
             <div className="space-y-3">
               <div className="inline-block px-3 py-1 bg-teal/10 rounded-full">
-                <span className="text-sm font-accent font-semibold text-teal">The Challenge</span>
+                <span className="text-sm font-accent font-semibold text-teal">
+                  The Challenge
+                </span>
               </div>
               <h2 className="text-slate-dark">
                 The Friction of Fragmented Systems
               </h2>
             </div>
-            
+
             <p className="text-lg text-slate-medium leading-relaxed">
-              In healthcare and education, enterprise systems are notoriously rigid, yet internal processes remain chaotic. Forcing hard-coded software updates often leads to operational rejection and lost revenue. True transformation requires an approach that respects the human element while enforcing rigorous technical architecture.
+              In healthcare and education, enterprise systems are notoriously
+              rigid, yet internal processes remain chaotic. Forcing hard-coded
+              software updates often leads to operational rejection and lost
+              revenue. True transformation requires an approach that respects
+              the human element while enforcing rigorous technical architecture.
             </p>
           </div>
         </div>
@@ -131,7 +186,7 @@ export default function Home() {
               Hardcore B2B advisory for enterprises navigating complexity.
             </p>
           </div>
-          
+
           <div className="grid md:grid-cols-3 gap-8">
             {/* Capability 1 */}
             <div className="group p-8 bg-white border border-border rounded-lg hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
@@ -144,10 +199,11 @@ export default function Home() {
                 Enterprise Systems Architecture
               </h3>
               <p className="text-slate-medium">
-                Designing scalable, compliant, and multi-tiered digital blueprints that align with your long-term technology roadmaps.
+                Designing scalable, compliant, and multi-tiered digital
+                blueprints that align with your long-term technology roadmaps.
               </p>
             </div>
-            
+
             {/* Capability 2 */}
             <div className="group p-8 bg-white border border-border rounded-lg hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
               <div className="flex items-start gap-4 mb-4">
@@ -159,10 +215,11 @@ export default function Home() {
                 Workflow Deconstruction & Alignment
               </h3>
               <p className="text-slate-medium">
-                Auditing highly fragmented backend processes and regulatory bottlenecks to restore operational velocity.
+                Auditing highly fragmented backend processes and regulatory
+                bottlenecks to restore operational velocity.
               </p>
             </div>
-            
+
             {/* Capability 3 */}
             <div className="group p-8 bg-white border border-border rounded-lg hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
               <div className="flex items-start gap-4 mb-4">
@@ -174,7 +231,9 @@ export default function Home() {
                 Strategic Change Optimization
               </h3>
               <p className="text-slate-medium">
-                Utilizing cross-functional stakeholder workshops and mixed research methods to ensure seamless system migration with zero friction.
+                Utilizing cross-functional stakeholder workshops and mixed
+                research methods to ensure seamless system migration with zero
+                friction.
               </p>
             </div>
           </div>
@@ -187,32 +246,41 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <h2 className="text-cream">
-                From Chaos to<br />
+                From Chaos to
+                <br />
                 <span className="text-teal-light">Systemic Order</span>
               </h2>
-              
+
               <p className="text-lg text-cream/80">
-                Our transformation framework moves enterprises from fragmented workflows to unified, high-performing systems that drive measurable business outcomes.
+                Our transformation framework moves enterprises from fragmented
+                workflows to unified, high-performing systems that drive
+                measurable business outcomes.
               </p>
-              
+
               <div className="space-y-4 pt-4">
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="h-5 w-5 text-teal-light flex-shrink-0 mt-1" />
-                  <span className="text-cream/90">Reduced operational friction by 60-80%</span>
+                  <span className="text-cream/90">
+                    Reduced operational friction by 60-80%
+                  </span>
                 </div>
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="h-5 w-5 text-teal-light flex-shrink-0 mt-1" />
-                  <span className="text-cream/90">Improved system adoption rates across organizations</span>
+                  <span className="text-cream/90">
+                    Improved system adoption rates across organizations
+                  </span>
                 </div>
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="h-5 w-5 text-teal-light flex-shrink-0 mt-1" />
-                  <span className="text-cream/90">Compliance alignment with regulatory requirements</span>
+                  <span className="text-cream/90">
+                    Compliance alignment with regulatory requirements
+                  </span>
                 </div>
               </div>
             </div>
-            
+
             <div className="relative h-96">
-              <img 
+              <img
                 src="https://d2xsxph8kpxj0f.cloudfront.net/310519663324990872/AhzcG7fVv4NsLZDkJSqqxv/workflow-transformation-diagram-oMFLu3xavswTQBH78khd9V.webp"
                 alt="Workflow Transformation"
                 className="w-full h-full object-cover rounded-lg"
@@ -228,10 +296,11 @@ export default function Home() {
           <div className="space-y-4 mb-16">
             <h2 className="text-slate-dark">The Gentle Order Framework</h2>
             <p className="text-lg text-slate-medium max-w-2xl">
-              Three phases of systematic transformation designed for maximum organizational adoption.
+              Three phases of systematic transformation designed for maximum
+              organizational adoption.
             </p>
           </div>
-          
+
           <div className="grid md:grid-cols-3 gap-8">
             {/* Phase 1 */}
             <div className="relative">
@@ -243,14 +312,16 @@ export default function Home() {
                   The Diagnostic Audit
                 </h3>
                 <p className="text-slate-medium mb-4">
-                  We deploy mixed-method qualitative and quantitative research alongside stakeholder workshops to map out the hidden friction points in your current operations.
+                  We deploy mixed-method qualitative and quantitative research
+                  alongside stakeholder workshops to map out the hidden friction
+                  points in your current operations.
                 </p>
                 <p className="text-sm text-slate-medium/70 font-accent">
                   Duration: 2-4 weeks
                 </p>
               </div>
             </div>
-            
+
             {/* Phase 2 */}
             <div className="relative">
               <div className="absolute -top-8 left-0 w-12 h-12 bg-teal rounded-full flex items-center justify-center text-cream font-display font-bold text-lg">
@@ -261,14 +332,16 @@ export default function Home() {
                   Architectural Mapping
                 </h3>
                 <p className="text-slate-medium mb-4">
-                  We transform raw operational data into comprehensive ecosystem blueprints, aligning compliance requirements, user needs, and data dependencies.
+                  We transform raw operational data into comprehensive ecosystem
+                  blueprints, aligning compliance requirements, user needs, and
+                  data dependencies.
                 </p>
                 <p className="text-sm text-slate-medium/70 font-accent">
                   Duration: 4-6 weeks
                 </p>
               </div>
             </div>
-            
+
             {/* Phase 3 */}
             <div className="relative">
               <div className="absolute -top-8 left-0 w-12 h-12 bg-teal rounded-full flex items-center justify-center text-cream font-display font-bold text-lg">
@@ -279,11 +352,175 @@ export default function Home() {
                   Systemic Transformation
                 </h3>
                 <p className="text-slate-medium mb-4">
-                  We engineer the optimized future-state architecture, delivering robust, high-performance system flows designed for maximum organizational adoption.
+                  We engineer the optimized future-state architecture,
+                  delivering robust, high-performance system flows designed for
+                  maximum organizational adoption.
                 </p>
                 <p className="text-sm text-slate-medium/70 font-accent">
                   Duration: 6-12 weeks
                 </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Case Studies Section */}
+      <section id="case-studies" className="py-20 md:py-28">
+        <div className="container">
+          <div className="space-y-4 mb-16">
+            <div className="inline-block px-3 py-1 bg-teal/10 rounded-full">
+              <span className="text-sm font-accent font-semibold text-teal">
+                Real-World Impact
+              </span>
+            </div>
+            <h2 className="text-slate-dark">Case Studies</h2>
+            <p className="text-lg text-slate-medium max-w-2xl">
+              Proven transformations in healthcare and education sectors,
+              delivering measurable operational improvements.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Case Study 1: Healthcare */}
+            <div className="group border border-border rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 bg-white">
+              <div className="h-48 bg-gradient-to-br from-teal/20 to-teal/5 flex items-center justify-center">
+                <div className="text-center space-y-2">
+                  <div className="text-4xl font-display font-bold text-teal">
+                    68%
+                  </div>
+                  <p className="text-slate-medium font-accent">
+                    Operational Efficiency Gain
+                  </p>
+                </div>
+              </div>
+              <div className="p-8 space-y-4">
+                <div>
+                  <span className="inline-block px-2 py-1 bg-teal/10 rounded text-xs font-accent font-semibold text-teal mb-3">
+                    Healthcare Provider Network
+                  </span>
+                  <h3 className="text-2xl font-display font-bold text-slate-dark mb-2">
+                    Patient Data Integration at Scale
+                  </h3>
+                </div>
+
+                <div className="space-y-3">
+                  <div>
+                    <p className="text-sm font-accent font-semibold text-slate-dark mb-1">
+                      Challenge
+                    </p>
+                    <p className="text-slate-medium text-sm">
+                      Multi-hospital network with fragmented EHR systems, manual
+                      data reconciliation causing 40+ hours/week of
+                      administrative overhead and patient care delays.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-accent font-semibold text-slate-dark mb-1">
+                      Solution
+                    </p>
+                    <p className="text-slate-medium text-sm">
+                      Architected unified data layer with HIPAA-compliant
+                      interoperability standards, automated reconciliation
+                      workflows, and real-time provider dashboards.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="border-t border-border pt-4 space-y-2">
+                  <p className="text-xs font-accent font-semibold text-slate-dark uppercase tracking-wide">
+                    Key Metrics
+                  </p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <p className="text-lg font-display font-bold text-teal">
+                        40h
+                      </p>
+                      <p className="text-xs text-slate-medium">
+                        Weekly admin time saved
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-lg font-display font-bold text-teal">
+                        92%
+                      </p>
+                      <p className="text-xs text-slate-medium">
+                        Data accuracy improvement
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Case Study 2: Education */}
+            <div className="group border border-border rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 bg-white">
+              <div className="h-48 bg-gradient-to-br from-teal/20 to-teal/5 flex items-center justify-center">
+                <div className="text-center space-y-2">
+                  <div className="text-4xl font-display font-bold text-teal">
+                    85%
+                  </div>
+                  <p className="text-slate-medium font-accent">
+                    User Adoption Rate
+                  </p>
+                </div>
+              </div>
+              <div className="p-8 space-y-4">
+                <div>
+                  <span className="inline-block px-2 py-1 bg-teal/10 rounded text-xs font-accent font-semibold text-teal mb-3">
+                    University System
+                  </span>
+                  <h3 className="text-2xl font-display font-bold text-slate-dark mb-2">
+                    Student Information System Modernization
+                  </h3>
+                </div>
+
+                <div className="space-y-3">
+                  <div>
+                    <p className="text-sm font-accent font-semibold text-slate-dark mb-1">
+                      Challenge
+                    </p>
+                    <p className="text-slate-medium text-sm">
+                      Legacy SIS causing 30% enrollment errors, faculty
+                      resistance to new systems, and compliance gaps with
+                      accreditation standards across 5 campuses.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-accent font-semibold text-slate-dark mb-1">
+                      Solution
+                    </p>
+                    <p className="text-slate-medium text-sm">
+                      Conducted extensive stakeholder research, redesigned
+                      workflows for faculty/admin/students, implemented phased
+                      rollout with change management workshops.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="border-t border-border pt-4 space-y-2">
+                  <p className="text-xs font-accent font-semibold text-slate-dark uppercase tracking-wide">
+                    Key Metrics
+                  </p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <p className="text-lg font-display font-bold text-teal">
+                        99.2%
+                      </p>
+                      <p className="text-xs text-slate-medium">
+                        Data accuracy achieved
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-lg font-display font-bold text-teal">
+                        6 weeks
+                      </p>
+                      <p className="text-xs text-slate-medium">
+                        Full deployment time
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -295,39 +532,50 @@ export default function Home() {
         <div className="container">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative h-96">
-              <img 
+              <img
                 src="https://d2xsxph8kpxj0f.cloudfront.net/310519663324990872/AhzcG7fVv4NsLZDkJSqqxv/enterprise-systems-abstract-dgEvxrFvt9QCSLCzikEASd.webp"
                 alt="Enterprise Systems Architecture"
                 className="w-full h-full object-cover rounded-lg shadow-lg"
               />
             </div>
-            
+
             <div className="space-y-6">
               <h2 className="text-slate-dark">
-                Healthcare & Education<br />
+                Healthcare & Education
+                <br />
                 <span className="text-teal">System Complexity</span>
               </h2>
-              
+
               <p className="text-lg text-slate-medium">
-                We specialize in the unique challenges of regulated industries where system architecture must balance strict compliance requirements with user-centered design.
+                We specialize in the unique challenges of regulated industries
+                where system architecture must balance strict compliance
+                requirements with user-centered design.
               </p>
-              
+
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
                   <span className="text-teal font-bold">•</span>
-                  <span className="text-slate-medium">Multi-stakeholder ecosystems with competing priorities</span>
+                  <span className="text-slate-medium">
+                    Multi-stakeholder ecosystems with competing priorities
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-teal font-bold">•</span>
-                  <span className="text-slate-medium">Regulatory compliance across jurisdictions</span>
+                  <span className="text-slate-medium">
+                    Regulatory compliance across jurisdictions
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-teal font-bold">•</span>
-                  <span className="text-slate-medium">Legacy system integration with modern architectures</span>
+                  <span className="text-slate-medium">
+                    Legacy system integration with modern architectures
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-teal font-bold">•</span>
-                  <span className="text-slate-medium">Change management at organizational scale</span>
+                  <span className="text-slate-medium">
+                    Change management at organizational scale
+                  </span>
                 </li>
               </ul>
             </div>
@@ -339,20 +587,26 @@ export default function Home() {
       <section id="contact" className="py-20 md:py-28 bg-slate-dark text-cream">
         <div className="container text-center space-y-8">
           <div className="space-y-4">
-            <h2 className="text-cream">
-              Ready to Transform Your Systems?
-            </h2>
+            <h2 className="text-cream">Ready to Transform Your Systems?</h2>
             <p className="text-lg text-cream/80 max-w-2xl mx-auto">
-              Let's explore how Gentle Order can bring clarity, efficiency, and strategic value to your enterprise operations.
+              Let's explore how Gentle Order can bring clarity, efficiency, and
+              strategic value to your enterprise operations.
             </p>
           </div>
-          
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-            <Button size="lg" className="bg-teal hover:bg-teal/90 text-slate-dark font-accent font-semibold group shadow-lg hover:shadow-xl transition-all duration-200">
+            <Button
+              size="lg"
+              className="bg-teal hover:bg-teal/90 text-slate-dark font-accent font-semibold group shadow-lg hover:shadow-xl transition-all duration-200"
+            >
               Schedule a Consultation
               <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button size="lg" variant="outline" className="border-cream/30 text-cream hover:bg-cream/10 font-accent font-semibold transition-all duration-200">
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-cream/30 text-cream hover:bg-cream/10 font-accent font-semibold transition-all duration-200"
+            >
               Download Our Approach
             </Button>
           </div>
@@ -371,37 +625,106 @@ export default function Home() {
                 System Architecture & Strategy LLC
               </p>
             </div>
-            
+
             <div className="space-y-3">
               <h4 className="font-accent font-semibold text-cream">Services</h4>
               <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-teal transition-colors duration-200">Enterprise Architecture</a></li>
-                <li><a href="#" className="hover:text-teal transition-colors duration-200">Workflow Optimization</a></li>
-                <li><a href="#" className="hover:text-teal transition-colors duration-200">Strategic Consulting</a></li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-teal transition-colors duration-200"
+                  >
+                    Enterprise Architecture
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-teal transition-colors duration-200"
+                  >
+                    Workflow Optimization
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-teal transition-colors duration-200"
+                  >
+                    Strategic Consulting
+                  </a>
+                </li>
               </ul>
             </div>
-            
+
             <div className="space-y-3">
-              <h4 className="font-accent font-semibold text-cream">Industries</h4>
+              <h4 className="font-accent font-semibold text-cream">
+                Industries
+              </h4>
               <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-teal transition-colors duration-200">Healthcare</a></li>
-                <li><a href="#" className="hover:text-teal transition-colors duration-200">Education</a></li>
-                <li><a href="#" className="hover:text-teal transition-colors duration-200">B2B SaaS</a></li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-teal transition-colors duration-200"
+                  >
+                    Healthcare
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-teal transition-colors duration-200"
+                  >
+                    Education
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-teal transition-colors duration-200"
+                  >
+                    B2B SaaS
+                  </a>
+                </li>
               </ul>
             </div>
-            
+
             <div className="space-y-3">
               <h4 className="font-accent font-semibold text-cream">Connect</h4>
               <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-teal transition-colors duration-200">LinkedIn</a></li>
-                <li><a href="#" className="hover:text-teal transition-colors duration-200">Email</a></li>
-                <li><a href="#" className="hover:text-teal transition-colors duration-200">Contact</a></li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-teal transition-colors duration-200"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-teal transition-colors duration-200"
+                  >
+                    Email
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    className="hover:text-teal transition-colors duration-200"
+                  >
+                    Contact
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
-          
+
           <div className="border-t border-slate-medium/30 pt-8 text-center text-sm text-cream/50">
-            <p>© 2026 Gentle Order LLC. All rights reserved. Providing High-Ticket Enterprise Systems Architecture, Process Optimization, and UX Strategy Consulting Globally.</p>
+            <p>
+              © 2026 Gentle Order LLC. All rights reserved. Providing
+              High-Ticket Enterprise Systems Architecture, Process Optimization,
+              and UX Strategy Consulting Globally.
+            </p>
           </div>
         </div>
       </footer>
