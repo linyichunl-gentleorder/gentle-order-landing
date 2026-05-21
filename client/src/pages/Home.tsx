@@ -46,8 +46,87 @@ export default function Home() {
   const [exitModalIndustry, setExitModalIndustry] = useState("");
   const [isExitModalSubmitting, setIsExitModalSubmitting] = useState(false);
   const [exitModalSuccess, setExitModalSuccess] = useState(false);
+  const [faqSearchQuery, setFaqSearchQuery] = useState("");
   const exitModalShownRef = useRef(false);
   const exitModalSuccessTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // FAQ data
+  const faqItems = [
+    {
+      question: "How long does a typical digital transformation project take?",
+      answer:
+        "Project timelines vary based on complexity and scope. Most healthcare and education transformations take 6-18 months from discovery to full implementation. We break work into phases so you see value early and can adjust based on learnings.",
+      keywords: ["timeline", "duration", "project", "months", "phases"],
+    },
+    {
+      question:
+        "How do you ensure high user adoption in regulated environments?",
+      answer:
+        "Adoption is built in from day one. We involve end-users (clinicians, faculty, staff) in design workshops, provide comprehensive training, and monitor adoption metrics throughout rollout. Our change management approach respects organizational culture and addresses resistance proactively.",
+      keywords: [
+        "adoption",
+        "user",
+        "training",
+        "change management",
+        "engagement",
+      ],
+    },
+    {
+      question: "What about compliance and regulatory requirements?",
+      answer:
+        "Compliance is non-negotiable. We map all relevant regulations (HIPAA, FERPA, state education laws, etc.) into system architecture from the start. Our solutions are designed to be audit-ready and maintain compliance through ongoing monitoring and updates.",
+      keywords: ["compliance", "HIPAA", "FERPA", "regulatory", "audit", "laws"],
+    },
+    {
+      question: "Can you work with our existing systems and vendors?",
+      answer:
+        "Yes. We specialize in integrating with existing EHR, SIS, and enterprise systems. Rather than rip-and-replace, we design data layers and APIs that unify fragmented systems while preserving your existing vendor relationships.",
+      keywords: [
+        "integration",
+        "existing systems",
+        "EHR",
+        "SIS",
+        "vendors",
+        "legacy",
+      ],
+    },
+    {
+      question: "How do you measure the success of a transformation?",
+      answer:
+        "We establish success metrics upfront—efficiency gains, adoption rates, compliance improvements, cost savings, etc. We track these throughout implementation and provide regular dashboards so you see ROI in real-time.",
+      keywords: [
+        "metrics",
+        "ROI",
+        "success",
+        "measurement",
+        "dashboard",
+        "KPI",
+      ],
+    },
+    {
+      question:
+        "What happens after implementation? Do you provide ongoing support?",
+      answer:
+        "Implementation is just the beginning. We provide post-launch support, training reinforcement, and optimization based on real-world usage. Many clients engage us for ongoing strategy and continuous improvement.",
+      keywords: [
+        "support",
+        "post-launch",
+        "ongoing",
+        "maintenance",
+        "optimization",
+      ],
+    },
+  ];
+
+  // Filter FAQ items based on search query
+  const filteredFaqItems = faqItems.filter(item => {
+    const query = faqSearchQuery.toLowerCase();
+    return (
+      item.question.toLowerCase().includes(query) ||
+      item.answer.toLowerCase().includes(query) ||
+      item.keywords.some(keyword => keyword.includes(query))
+    );
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -741,44 +820,60 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="max-w-3xl space-y-3">
-            {[
-              {
-                question:
-                  "How long does a typical digital transformation project take?",
-                answer:
-                  "Project timelines vary based on complexity and scope. Most healthcare and education transformations take 6-18 months from discovery to full implementation. We break work into phases so you see value early and can adjust based on learnings.",
-              },
-              {
-                question:
-                  "How do you ensure high user adoption in regulated environments?",
-                answer:
-                  "Adoption is built in from day one. We involve end-users (clinicians, faculty, staff) in design workshops, provide comprehensive training, and monitor adoption metrics throughout rollout. Our change management approach respects organizational culture and addresses resistance proactively.",
-              },
-              {
-                question: "What about compliance and regulatory requirements?",
-                answer:
-                  "Compliance is non-negotiable. We map all relevant regulations (HIPAA, FERPA, state education laws, etc.) into system architecture from the start. Our solutions are designed to be audit-ready and maintain compliance through ongoing monitoring and updates.",
-              },
-              {
-                question: "Can you work with our existing systems and vendors?",
-                answer:
-                  "Yes. We specialize in integrating with existing EHR, SIS, and enterprise systems. Rather than rip-and-replace, we design data layers and APIs that unify fragmented systems while preserving your existing vendor relationships.",
-              },
-              {
-                question: "How do you measure the success of a transformation?",
-                answer:
-                  "We establish success metrics upfront—efficiency gains, adoption rates, compliance improvements, cost savings, etc. We track these throughout implementation and provide regular dashboards so you see ROI in real-time.",
-              },
-              {
-                question:
-                  "What happens after implementation? Do you provide ongoing support?",
-                answer:
-                  "Implementation is just the beginning. We provide post-launch support, training reinforcement, and optimization based on real-world usage. Many clients engage us for ongoing strategy and continuous improvement.",
-              },
-            ].map((item, i) => (
-              <FAQItem key={i} question={item.question} answer={item.answer} />
-            ))}
+          <div className="max-w-3xl space-y-6">
+            {/* Search Input */}
+            <div className="relative">
+              <Input
+                type="text"
+                placeholder="Search FAQs... (e.g., adoption, compliance, timeline)"
+                value={faqSearchQuery}
+                onChange={e => setFaqSearchQuery(e.target.value)}
+                className="pl-10 bg-slate-medium/5 border-border"
+              />
+              <svg
+                className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-medium"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </div>
+
+            {/* Results Count */}
+            {faqSearchQuery && (
+              <p className="text-sm text-slate-medium font-accent">
+                Found {filteredFaqItems.length} of {faqItems.length} questions
+              </p>
+            )}
+
+            {/* FAQ Items */}
+            <div className="space-y-3">
+              {filteredFaqItems.length > 0 ? (
+                filteredFaqItems.map((item, i) => (
+                  <FAQItem
+                    key={i}
+                    question={item.question}
+                    answer={item.answer}
+                  />
+                ))
+              ) : (
+                <div className="text-center py-12 bg-slate-medium/5 rounded-lg">
+                  <p className="text-slate-medium font-accent">
+                    No questions found matching "{faqSearchQuery}"
+                  </p>
+                  <p className="text-sm text-slate-medium mt-2">
+                    Try searching for: adoption, compliance, timeline, support,
+                    or integration
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
