@@ -685,19 +685,20 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Case Study 2: Community-Centered Urban Design */}
+            {/* Case Study 2: Urban Experience & Governance Transformation */}
             <div className="border border-border rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 bg-white">
               <div className="p-8 space-y-4">
                 <div>
                   <span className="inline-block px-2 py-1 bg-teal/10 rounded text-xs font-accent font-semibold text-teal mb-3">
-                    Community-Centered Design
+                    Urban Governance & Design
                   </span>
                   <h3 className="text-2xl font-display font-bold text-slate-dark mb-2">
-                    Reimagining Public Spaces Through Community Participation
+                    Urban Experience & Governance Transformation
                   </h3>
                   <p className="text-slate-medium text-sm">
-                    Transformed urban public spaces through participatory design
-                    methodology that genuinely engages communities.
+                    Restructured Taiwan's public engineering procurement and
+                    urban design governance through systematic stakeholder
+                    collaboration.
                   </p>
                 </div>
 
@@ -707,19 +708,17 @@ export default function Home() {
                       The Challenge
                     </p>
                     <p className="text-slate-medium text-sm leading-relaxed">
-                      Taiwan's urban public spaces lacked unified aesthetic
-                      vision and suffered from fragmented governance.
-                      Traditional top-down design approaches failed to reflect
-                      authentic community values, needs, and identity. Multiple
-                      stakeholders—government agencies, residents, merchants,
-                      and designers—operated in silos without shared
-                      understanding or collaborative mechanisms. Public spaces
-                      felt disconnected from community life, offering limited
-                      opportunities for genuine participation. The core
-                      challenge was establishing a design framework that bridges
-                      public and private interests while fundamentally
-                      restructuring how stakeholders engage in shaping their
-                      shared urban environment.
+                      Taiwan's urban development faced structural systemic
+                      bottlenecks: fragmented public engineering procurement,
+                      lack of upfront user research, and low-budget design
+                      pricing (historically restricted to 5.0%–5.9% of
+                      construction costs for projects under NT$50M). This
+                      economic and operational silo prevented public spaces from
+                      aligning with actual community identity and
+                      multi-stakeholder expectations. Government entities
+                      operated as rigid hierarchical clients while design
+                      agencies remained transactional vendors, creating
+                      disconnects between urban vision and execution.
                     </p>
                   </div>
 
@@ -728,27 +727,24 @@ export default function Home() {
                       Our Approach
                     </p>
                     <p className="text-slate-medium text-sm leading-relaxed">
-                      We developed a four-phase design movement framework
-                      combining public-private collaboration innovation with
-                      stakeholder value restructuring. Phase One (Discovery &
-                      Exploration) engaged cross-sector stakeholders through
-                      research, workshops, and online participation to surface
-                      diverse needs and values. Phase Two (Define & Vision
-                      Design) synthesized insights to establish shared aesthetic
-                      principles and design standards, creating common language
-                      across all stakeholders. Phase Three (Design Development)
-                      translated vision into concrete interventions with
-                      specific color systems, signage standards, and spatial
-                      indicators. Phase Four (Implementation & Resource
-                      Allocation) embedded designs into government operations
-                      with clear timelines and budgets. Throughout, we
-                      established urban aesthetics indicators—measurable design
-                      criteria for color, form, materiality, and spatial
-                      quality—ensuring consistency and executability. This
-                      process fundamentally transformed stakeholder
-                      relationships from passive recipients to active
-                      co-creators, restructuring governance workflows and
-                      decision-making authority.
+                      We deployed a cross-functional Four-Phase Design Movement
+                      Framework (Discover, Define, Develop, Deliver) based on
+                      Double Diamond theory, fundamentally shifting
+                      public-private collaboration from rigid hierarchy into
+                      holistic co-creation. We integrated 13 top-tier domain
+                      experts spanning Public Works, Highway Bureau,
+                      Architecture, Landscape Design, and Urban Planning into
+                      steering committees. Through the Delphi Method and Focus
+                      Group Interviews, we synthesized expert consensus to
+                      codify the "Mechanism Indicator System"—urban aesthetics
+                      standards for color systems, signage protocols,
+                      materiality specifications, and spatial quality metrics.
+                      We established iterative design validation protocols to
+                      mitigate execution risks and prevent downstream
+                      construction errors. This systematic approach transformed
+                      governance workflows, embedding structured user research
+                      and expert-guided validation directly into decision-making
+                      authority.
                     </p>
                   </div>
 
@@ -757,20 +753,21 @@ export default function Home() {
                       Impact & Value
                     </p>
                     <p className="text-slate-medium text-sm leading-relaxed">
-                      Community members transformed from passive observers to
-                      active participants in shaping their public spaces. Public
-                      spaces now authentically reflect community values and
-                      strengthen collective identity. The participatory process
-                      itself enhanced sense of belonging and social connection.
-                      Public spaces experienced significantly increased
-                      utilization and engagement as residents felt genuine
-                      ownership. The initiative created a replicable model for
-                      participatory urban design that strengthens the social
-                      fabric. Most importantly, we demonstrated that when
-                      communities are genuinely engaged in design decisions,
-                      public spaces become vibrant platforms for cultural
-                      expression, social interaction, and long-term community
-                      value creation.
+                      Successfully completed 26 transformation design case
+                      studies across Taiwan within a validated framework.
+                      Government entities evolved into agile service providers
+                      while design agencies became integrated strategic
+                      planners. This experience-led methodology proved that
+                      embedding structured user research into governance
+                      frameworks directly unlocks superior space utilization and
+                      mitigates financial risk. Communities experienced enhanced
+                      sense of ownership and social connection as public spaces
+                      authentically reflected their values. Public spaces
+                      demonstrated significantly increased utilization and
+                      engagement. Most importantly, we established a replicable,
+                      data-driven governance model that yields long-term
+                      community asset value and strengthens the entire urban
+                      ecosystem.
                     </p>
                   </div>
                 </div>
