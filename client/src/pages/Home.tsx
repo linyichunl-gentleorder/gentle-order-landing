@@ -707,15 +707,19 @@ export default function Home() {
                       The Challenge
                     </p>
                     <p className="text-slate-medium text-sm leading-relaxed">
-                      Taiwan's urban public spaces lacked coherent aesthetic
-                      vision and meaningful community engagement. Traditional
-                      top-down design approaches failed to reflect authentic
-                      community values, needs, and identity. Public spaces felt
-                      disconnected from the communities they served, offering
-                      limited opportunities for social interaction and community
-                      connection. There was a critical need for design
-                      methodology that genuinely involves communities as
-                      co-creators rather than passive users.
+                      Taiwan's urban public spaces lacked unified aesthetic
+                      vision and suffered from fragmented governance.
+                      Traditional top-down design approaches failed to reflect
+                      authentic community values, needs, and identity. Multiple
+                      stakeholders—government agencies, residents, merchants,
+                      and designers—operated in silos without shared
+                      understanding or collaborative mechanisms. Public spaces
+                      felt disconnected from community life, offering limited
+                      opportunities for genuine participation. The core
+                      challenge was establishing a design framework that bridges
+                      public and private interests while fundamentally
+                      restructuring how stakeholders engage in shaping their
+                      shared urban environment.
                     </p>
                   </div>
 
@@ -724,15 +728,27 @@ export default function Home() {
                       Our Approach
                     </p>
                     <p className="text-slate-medium text-sm leading-relaxed">
-                      We implemented a comprehensive participatory design
-                      process that positioned communities as active co-creators.
-                      Through design thinking workshops, stakeholder
-                      consultation, and iterative refinement, we developed urban
-                      aesthetics guidelines and design frameworks that
-                      authentically reflect community values. The methodology
-                      emphasized shared ownership, sustainable long-term value
-                      creation, and the power of thoughtful design combined with
-                      genuine community engagement.
+                      We developed a four-phase design movement framework
+                      combining public-private collaboration innovation with
+                      stakeholder value restructuring. Phase One (Discovery &
+                      Exploration) engaged cross-sector stakeholders through
+                      research, workshops, and online participation to surface
+                      diverse needs and values. Phase Two (Define & Vision
+                      Design) synthesized insights to establish shared aesthetic
+                      principles and design standards, creating common language
+                      across all stakeholders. Phase Three (Design Development)
+                      translated vision into concrete interventions with
+                      specific color systems, signage standards, and spatial
+                      indicators. Phase Four (Implementation & Resource
+                      Allocation) embedded designs into government operations
+                      with clear timelines and budgets. Throughout, we
+                      established urban aesthetics indicators—measurable design
+                      criteria for color, form, materiality, and spatial
+                      quality—ensuring consistency and executability. This
+                      process fundamentally transformed stakeholder
+                      relationships from passive recipients to active
+                      co-creators, restructuring governance workflows and
+                      decision-making authority.
                     </p>
                   </div>
 
