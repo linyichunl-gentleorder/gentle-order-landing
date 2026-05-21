@@ -9,6 +9,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
   ArrowRight,
   CheckCircle2,
   Zap,
@@ -18,6 +24,7 @@ import {
   Star,
   ChevronUp,
   Download,
+  ChevronDown,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
@@ -721,6 +728,61 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section className="py-20 md:py-32">
+        <div className="container space-y-12">
+          <div className="space-y-4">
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-slate-dark">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-lg text-slate-medium max-w-2xl">
+              Common questions about digital transformation in healthcare and
+              education.
+            </p>
+          </div>
+
+          <div className="max-w-3xl space-y-3">
+            {[
+              {
+                question:
+                  "How long does a typical digital transformation project take?",
+                answer:
+                  "Project timelines vary based on complexity and scope. Most healthcare and education transformations take 6-18 months from discovery to full implementation. We break work into phases so you see value early and can adjust based on learnings.",
+              },
+              {
+                question:
+                  "How do you ensure high user adoption in regulated environments?",
+                answer:
+                  "Adoption is built in from day one. We involve end-users (clinicians, faculty, staff) in design workshops, provide comprehensive training, and monitor adoption metrics throughout rollout. Our change management approach respects organizational culture and addresses resistance proactively.",
+              },
+              {
+                question: "What about compliance and regulatory requirements?",
+                answer:
+                  "Compliance is non-negotiable. We map all relevant regulations (HIPAA, FERPA, state education laws, etc.) into system architecture from the start. Our solutions are designed to be audit-ready and maintain compliance through ongoing monitoring and updates.",
+              },
+              {
+                question: "Can you work with our existing systems and vendors?",
+                answer:
+                  "Yes. We specialize in integrating with existing EHR, SIS, and enterprise systems. Rather than rip-and-replace, we design data layers and APIs that unify fragmented systems while preserving your existing vendor relationships.",
+              },
+              {
+                question: "How do you measure the success of a transformation?",
+                answer:
+                  "We establish success metrics upfront—efficiency gains, adoption rates, compliance improvements, cost savings, etc. We track these throughout implementation and provide regular dashboards so you see ROI in real-time.",
+              },
+              {
+                question:
+                  "What happens after implementation? Do you provide ongoing support?",
+                answer:
+                  "Implementation is just the beginning. We provide post-launch support, training reinforcement, and optimization based on real-world usage. Many clients engage us for ongoing strategy and continuous improvement.",
+              },
+            ].map((item, i) => (
+              <FAQItem key={i} question={item.question} answer={item.answer} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Enterprise Systems Section */}
       <section className="py-20 md:py-32 bg-slate-dark text-cream">
         <div className="container space-y-12">
@@ -1219,4 +1281,26 @@ function CounterAnimation({ targetValue }: { targetValue: number }) {
   }, [targetValue]);
 
   return <span ref={ref}>{count}</span>;
+}
+
+// FAQ Item Component
+function FAQItem({ question, answer }: { question: string; answer: string }) {
+  return (
+    <Accordion
+      type="single"
+      collapsible
+      className="border border-border rounded-lg"
+    >
+      <AccordionItem value={question} className="border-none">
+        <AccordionTrigger className="px-6 py-4 hover:bg-slate-medium/5 transition-colors rounded-lg [&[data-state=open]]:bg-teal/5">
+          <span className="text-left font-accent font-semibold text-slate-dark">
+            {question}
+          </span>
+        </AccordionTrigger>
+        <AccordionContent className="px-6 pb-4 text-slate-medium">
+          {answer}
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
 }
