@@ -8,8 +8,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ArrowRight, CheckCircle2, Zap, Menu, X, Send } from "lucide-react";
-import { useState } from "react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Zap,
+  Menu,
+  X,
+  Send,
+  Star,
+} from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 
 /**
@@ -75,6 +83,43 @@ export default function Home() {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  // Counter animation component
+  const CounterAnimation = ({ end, label }: { end: number; label: string }) => {
+    const [count, setCount] = useState(0);
+    const ref = useRef(null);
+
+    useEffect(() => {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            let current = 0;
+            const increment = end / 30;
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= end) {
+                setCount(end);
+                clearInterval(timer);
+              } else {
+                setCount(Math.floor(current));
+              }
+            }, 50);
+            observer.unobserve(entry.target);
+          }
+        },
+        { threshold: 0.5 }
+      );
+      if (ref.current) observer.observe(ref.current);
+      return () => observer.disconnect();
+    }, [end]);
+
+    return (
+      <div ref={ref} className="text-center">
+        <p className="text-lg font-display font-bold text-teal">{count}%</p>
+        <p className="text-xs text-slate-medium">{label}</p>
+      </div>
+    );
   };
 
   return (
@@ -509,22 +554,18 @@ export default function Home() {
                     Key Metrics
                   </p>
                   <div className="grid grid-cols-2 gap-3">
-                    <div>
+                    <div className="text-center">
                       <p className="text-lg font-display font-bold text-teal">
-                        40h
+                        68%
                       </p>
                       <p className="text-xs text-slate-medium">
-                        Weekly admin time saved
+                        Operational efficiency gain
                       </p>
                     </div>
-                    <div>
-                      <p className="text-lg font-display font-bold text-teal">
-                        92%
-                      </p>
-                      <p className="text-xs text-slate-medium">
-                        Data accuracy improvement
-                      </p>
-                    </div>
+                    <CounterAnimation
+                      end={92}
+                      label="Data accuracy improvement"
+                    />
                   </div>
                 </div>
               </div>
@@ -580,24 +621,79 @@ export default function Home() {
                     Key Metrics
                   </p>
                   <div className="grid grid-cols-2 gap-3">
-                    <div>
+                    <CounterAnimation end={99} label="Data accuracy achieved" />
+                    <div className="text-center">
                       <p className="text-lg font-display font-bold text-teal">
-                        99.2%
+                        85%
                       </p>
                       <p className="text-xs text-slate-medium">
-                        Data accuracy achieved
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-lg font-display font-bold text-teal">
-                        6 weeks
-                      </p>
-                      <p className="text-xs text-slate-medium">
-                        Full deployment time
+                        User adoption rate
                       </p>
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-20 md:py-28 bg-gradient-to-b from-cream/5 to-transparent">
+        <div className="container">
+          <div className="text-center mb-16 space-y-4">
+            <h2 className="text-slate-dark">Trusted by Industry Leaders</h2>
+            <p className="text-lg text-slate-medium max-w-2xl mx-auto">
+              Healthcare and education executives share how Gentle Order
+              transformed their operations
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Testimonial 1: Healthcare */}
+            <div className="bg-background border border-border rounded-lg p-8 space-y-6 hover:shadow-lg transition-shadow duration-300">
+              <div className="flex gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-teal text-teal" />
+                ))}
+              </div>
+              <p className="text-slate-medium leading-relaxed">
+                "Gentle Order didn't impose a rigid system on us. They took time
+                to understand our clinical workflows, then built an architecture
+                that felt natural to our teams. The 68% efficiency gain wasn't
+                just a number—it meant our nurses could spend more time with
+                patients."
+              </p>
+              <div className="border-t border-border pt-4">
+                <p className="font-accent font-semibold text-slate-dark">
+                  Dr. Sarah Chen
+                </p>
+                <p className="text-sm text-slate-medium">
+                  Chief Medical Information Officer, Regional Health Network
+                </p>
+              </div>
+            </div>
+
+            {/* Testimonial 2: Education */}
+            <div className="bg-background border border-border rounded-lg p-8 space-y-6 hover:shadow-lg transition-shadow duration-300">
+              <div className="flex gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-teal text-teal" />
+                ))}
+              </div>
+              <p className="text-slate-medium leading-relaxed">
+                "We were drowning in spreadsheets and disconnected systems. What
+                impressed us most was how Gentle Order involved our faculty and
+                staff in the design process. The 85% adoption rate proved that
+                when people feel heard, they embrace change."
+              </p>
+              <div className="border-t border-border pt-4">
+                <p className="font-accent font-semibold text-slate-dark">
+                  Prof. James Mitchell
+                </p>
+                <p className="text-sm text-slate-medium">
+                  Provost & Vice President, Major University System
+                </p>
               </div>
             </div>
           </div>
