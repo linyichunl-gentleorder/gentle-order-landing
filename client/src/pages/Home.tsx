@@ -470,13 +470,15 @@ export default function Home() {
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="h-5 w-5 text-teal-light flex-shrink-0 mt-1" />
                   <span className="text-cream/90">
-                    Reduced operational friction by 60-80%
+                    Accelerate time-to-value with intuitive user experiences
+                    that drive rapid adoption
                   </span>
                 </div>
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="h-5 w-5 text-teal-light flex-shrink-0 mt-1" />
                   <span className="text-cream/90">
-                    Improved system adoption rates across organizations
+                    Unlock 60-80% operational efficiency gains through workflow
+                    optimization
                   </span>
                 </div>
                 <div className="flex items-start gap-3">
