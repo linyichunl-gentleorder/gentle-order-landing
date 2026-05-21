@@ -507,8 +507,9 @@ export default function Home() {
           <div className="space-y-4 mb-16">
             <h2 className="text-slate-dark">The Gentle Order Framework</h2>
             <p className="text-lg text-slate-medium max-w-2xl">
-              Three phases of systematic transformation designed for maximum
-              organizational adoption.
+              A proven three-phase methodology that combines deep organizational
+              insight with strategic architecture to deliver measurable business
+              outcomes and sustainable adoption.
             </p>
           </div>
 
@@ -523,9 +524,10 @@ export default function Home() {
                   The Diagnostic Audit
                 </h3>
                 <p className="text-slate-medium mb-4">
-                  We deploy mixed-method qualitative and quantitative research
-                  alongside stakeholder workshops to map out the hidden friction
-                  points in your current operations.
+                  We uncover hidden operational friction and strategic gaps
+                  through mixed-method research and stakeholder engagement,
+                  identifying high-impact transformation opportunities aligned
+                  with your business goals.
                 </p>
                 <p className="text-sm text-slate-medium/70 font-accent">
                   Duration: 2-4 weeks
@@ -543,9 +545,9 @@ export default function Home() {
                   Architectural Mapping
                 </h3>
                 <p className="text-slate-medium mb-4">
-                  We transform raw operational data into comprehensive ecosystem
-                  blueprints, aligning compliance requirements, user needs, and
-                  data dependencies.
+                  We design future-state architectures that balance regulatory
+                  compliance, user experience, and business efficiency—creating
+                  blueprints that drive adoption and measurable value.
                 </p>
                 <p className="text-sm text-slate-medium/70 font-accent">
                   Duration: 4-6 weeks
@@ -563,9 +565,10 @@ export default function Home() {
                   Systemic Transformation
                 </h3>
                 <p className="text-slate-medium mb-4">
-                  We engineer the optimized future-state architecture,
-                  delivering robust, high-performance system flows designed for
-                  maximum organizational adoption.
+                  We implement human-centered solutions that drive rapid
+                  adoption, operational efficiency, and long-term strategic
+                  value—ensuring your organization captures the full ROI of
+                  transformation.
                 </p>
                 <p className="text-sm text-slate-medium/70 font-accent">
                   Duration: 6-12 weeks
@@ -809,9 +812,10 @@ export default function Home() {
               </h2>
 
               <p className="text-lg text-slate-medium">
-                We specialize in the unique challenges of regulated industries
-                where system architecture must balance strict compliance
-                requirements with user-centered design.
+                We specialize in transforming regulated industries by combining
+                strategic business alignment with intuitive user experience
+                design, enabling organizations to achieve compliance, adoption,
+                and measurable operational value simultaneously.
               </p>
 
               <ul className="space-y-3">
@@ -849,10 +853,13 @@ export default function Home() {
       <section id="contact" className="py-20 md:py-28 bg-slate-dark text-cream">
         <div className="container text-center space-y-8">
           <div className="space-y-4">
-            <h2 className="text-cream">Ready to Transform Your Systems?</h2>
+            <h2 className="text-cream">
+              Ready to Unlock Transformation Value?
+            </h2>
             <p className="text-lg text-cream/80 max-w-2xl mx-auto">
-              Let's explore how Gentle Order can bring clarity, efficiency, and
-              strategic value to your enterprise operations.
+              Discover how our human-centered approach to system architecture
+              can accelerate adoption, drive operational efficiency, and deliver
+              measurable business outcomes for your organization.
             </p>
           </div>
 
@@ -883,11 +890,14 @@ export default function Home() {
         <div className="container max-w-3xl">
           <div className="space-y-8">
             <div className="text-center space-y-4">
-              <h2 className="text-cream">Book Your System Audit</h2>
+              <h2 className="text-cream">
+                Schedule Your Transformation Consultation
+              </h2>
               <p className="text-lg text-cream/80">
-                Tell us about your transformation challenges. Our team will
-                review your needs and reach out within 24 hours with tailored
-                recommendations.
+                Share your organizational challenges and strategic goals. Our
+                team will provide a customized assessment within 24 hours,
+                outlining how we can drive adoption, efficiency, and measurable
+                business value.
               </p>
             </div>
 
@@ -1168,7 +1178,7 @@ export default function Home() {
                     href="#"
                     className="hover:text-teal transition-colors duration-200"
                   >
-                    Enterprise Architecture
+                    Experience Architecture
                   </a>
                 </li>
                 <li>
@@ -1176,7 +1186,7 @@ export default function Home() {
                     href="#"
                     className="hover:text-teal transition-colors duration-200"
                   >
-                    Workflow Optimization
+                    Adoption Strategy
                   </a>
                 </li>
                 <li>
@@ -1184,7 +1194,7 @@ export default function Home() {
                     href="#"
                     className="hover:text-teal transition-colors duration-200"
                   >
-                    Strategic Consulting
+                    Transformation Roadmaps
                   </a>
                 </li>
               </ul>
