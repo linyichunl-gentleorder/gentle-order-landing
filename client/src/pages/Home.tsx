@@ -607,138 +607,155 @@ export default function Home() {
             </div>
             <h2 className="text-slate-dark">Case Studies</h2>
             <p className="text-lg text-slate-medium max-w-2xl">
-              Proven transformations in healthcare and education sectors,
-              delivering measurable operational improvements.
+              Transformative projects across healthcare and community design
+              sectors, demonstrating our commitment to creating lasting
+              organizational and social impact.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Case Study 1: Healthcare */}
-            <div className="group border border-border rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 bg-white">
-              <div className="h-48 bg-gradient-to-br from-teal/20 to-teal/5 flex items-center justify-center">
-                <div className="text-center space-y-2">
-                  <div className="text-4xl font-display font-bold text-teal">
-                    68%
-                  </div>
-                  <p className="text-slate-medium font-accent">
-                    Operational Efficiency Gain
-                  </p>
-                </div>
-              </div>
+          <div className="space-y-6">
+            {/* Case Study 1: Healthcare Training & Development */}
+            <div className="border border-border rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 bg-white">
               <div className="p-8 space-y-4">
                 <div>
                   <span className="inline-block px-2 py-1 bg-teal/10 rounded text-xs font-accent font-semibold text-teal mb-3">
-                    Healthcare Provider Network
+                    Healthcare Training & Development
                   </span>
                   <h3 className="text-2xl font-display font-bold text-slate-dark mb-2">
-                    Patient Data Integration at Scale
+                    Transforming Professional Development Culture
                   </h3>
-                </div>
-
-                <div className="space-y-3">
-                  <div>
-                    <p className="text-sm font-accent font-semibold text-slate-dark mb-1">
-                      Challenge
-                    </p>
-                    <p className="text-slate-medium text-sm">
-                      Multi-hospital network with fragmented EHR systems, manual
-                      data reconciliation causing 40+ hours/week of
-                      administrative overhead and patient care delays.
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-sm font-accent font-semibold text-slate-dark mb-1">
-                      Solution
-                    </p>
-                    <p className="text-slate-medium text-sm">
-                      Architected unified data layer with HIPAA-compliant
-                      interoperability standards, automated reconciliation
-                      workflows, and real-time provider dashboards.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="border-t border-border pt-4 space-y-2">
-                  <p className="text-xs font-accent font-semibold text-slate-dark uppercase tracking-wide">
-                    Key Metrics
+                  <p className="text-slate-medium text-sm">
+                    Enhanced training effectiveness and organizational alignment
+                    for healthcare learning facilitators.
                   </p>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="text-center">
-                      <p className="text-lg font-display font-bold text-teal">
-                        68%
-                      </p>
-                      <p className="text-xs text-slate-medium">
-                        Operational efficiency gain
-                      </p>
-                    </div>
-                    <CounterAnimation
-                      end={92}
-                      label="Data accuracy improvement"
-                    />
+                </div>
+
+                <div className="space-y-4 pt-4 border-t border-border">
+                  <div>
+                    <p className="text-sm font-accent font-semibold text-slate-dark mb-2">
+                      The Challenge
+                    </p>
+                    <p className="text-slate-medium text-sm leading-relaxed">
+                      A healthcare organization's training program for learning
+                      facilitators lacked depth and strategic alignment. While
+                      basic training covered presentation fundamentals, it
+                      failed to develop critical soft skills like coaching and
+                      time management. Insufficient organizational alignment
+                      between departments created silos, and performance
+                      evaluation systems didn't adequately measure training
+                      effectiveness or career progression.
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-accent font-semibold text-slate-dark mb-2">
+                      Our Approach
+                    </p>
+                    <p className="text-slate-medium text-sm leading-relaxed">
+                      We conducted comprehensive needs analysis through
+                      interviews and surveys, identifying critical skill gaps
+                      and organizational barriers. We then designed and
+                      implemented an "Advanced Train the Trainer" program
+                      focused on professional development, created clear career
+                      pathways, and established frameworks for cross-functional
+                      collaboration and organizational alignment.
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-accent font-semibold text-slate-dark mb-2">
+                      Impact & Value
+                    </p>
+                    <p className="text-slate-medium text-sm leading-relaxed">
+                      Associates became significantly more positive about
+                      training and professional development. The program proved
+                      applicable and beneficial to their daily work. Advanced
+                      soft skills training across the organization improved
+                      cost-effectiveness of training delivery. New technology
+                      and tools enhanced training quality and on-the-job
+                      performance. Official certification programs and clear
+                      career paths increased motivation and engagement. Most
+                      importantly, improved communication and collaboration
+                      between learning facilitators, consultants, and subject
+                      matter experts strengthened the entire organizational
+                      ecosystem and enhanced customer service delivery.
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Case Study 2: Education */}
-            <div className="group border border-border rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 bg-white">
-              <div className="h-48 bg-gradient-to-br from-teal/20 to-teal/5 flex items-center justify-center">
-                <div className="text-center space-y-2">
-                  <div className="text-4xl font-display font-bold text-teal">
-                    85%
-                  </div>
-                  <p className="text-slate-medium font-accent">
-                    User Adoption Rate
-                  </p>
-                </div>
-              </div>
+            {/* Case Study 2: Community-Centered Urban Design */}
+            <div className="border border-border rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 bg-white">
               <div className="p-8 space-y-4">
                 <div>
                   <span className="inline-block px-2 py-1 bg-teal/10 rounded text-xs font-accent font-semibold text-teal mb-3">
-                    University System
+                    Community-Centered Design
                   </span>
                   <h3 className="text-2xl font-display font-bold text-slate-dark mb-2">
-                    Student Information System Modernization
+                    Reimagining Public Spaces Through Community Participation
                   </h3>
-                </div>
-
-                <div className="space-y-3">
-                  <div>
-                    <p className="text-sm font-accent font-semibold text-slate-dark mb-1">
-                      Challenge
-                    </p>
-                    <p className="text-slate-medium text-sm">
-                      Legacy SIS causing 30% enrollment errors, faculty
-                      resistance to new systems, and compliance gaps with
-                      accreditation standards across 5 campuses.
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-sm font-accent font-semibold text-slate-dark mb-1">
-                      Solution
-                    </p>
-                    <p className="text-slate-medium text-sm">
-                      Conducted extensive stakeholder research, redesigned
-                      workflows for faculty/admin/students, implemented phased
-                      rollout with change management workshops.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="border-t border-border pt-4 space-y-2">
-                  <p className="text-xs font-accent font-semibold text-slate-dark uppercase tracking-wide">
-                    Key Metrics
+                  <p className="text-slate-medium text-sm">
+                    Transformed urban public spaces through participatory design
+                    methodology that genuinely engages communities.
                   </p>
-                  <div className="grid grid-cols-2 gap-3">
-                    <CounterAnimation end={99} label="Data accuracy achieved" />
-                    <div className="text-center">
-                      <p className="text-lg font-display font-bold text-teal">
-                        85%
-                      </p>
-                      <p className="text-xs text-slate-medium">
-                        User adoption rate
-                      </p>
-                    </div>
+                </div>
+
+                <div className="space-y-4 pt-4 border-t border-border">
+                  <div>
+                    <p className="text-sm font-accent font-semibold text-slate-dark mb-2">
+                      The Challenge
+                    </p>
+                    <p className="text-slate-medium text-sm leading-relaxed">
+                      Taiwan's urban public spaces lacked coherent aesthetic
+                      vision and meaningful community engagement. Traditional
+                      top-down design approaches failed to reflect authentic
+                      community values, needs, and identity. Public spaces felt
+                      disconnected from the communities they served, offering
+                      limited opportunities for social interaction and community
+                      connection. There was a critical need for design
+                      methodology that genuinely involves communities as
+                      co-creators rather than passive users.
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-accent font-semibold text-slate-dark mb-2">
+                      Our Approach
+                    </p>
+                    <p className="text-slate-medium text-sm leading-relaxed">
+                      We implemented a comprehensive participatory design
+                      process that positioned communities as active co-creators.
+                      Through design thinking workshops, stakeholder
+                      consultation, and iterative refinement, we developed urban
+                      aesthetics guidelines and design frameworks that
+                      authentically reflect community values. The methodology
+                      emphasized shared ownership, sustainable long-term value
+                      creation, and the power of thoughtful design combined with
+                      genuine community engagement.
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-accent font-semibold text-slate-dark mb-2">
+                      Impact & Value
+                    </p>
+                    <p className="text-slate-medium text-sm leading-relaxed">
+                      Community members transformed from passive observers to
+                      active participants in shaping their public spaces. Public
+                      spaces now authentically reflect community values and
+                      strengthen collective identity. The participatory process
+                      itself enhanced sense of belonging and social connection.
+                      Public spaces experienced significantly increased
+                      utilization and engagement as residents felt genuine
+                      ownership. The initiative created a replicable model for
+                      participatory urban design that strengthens the social
+                      fabric. Most importantly, we demonstrated that when
+                      communities are genuinely engaged in design decisions,
+                      public spaces become vibrant platforms for cultural
+                      expression, social interaction, and long-term community
+                      value creation.
+                    </p>
                   </div>
                 </div>
               </div>
