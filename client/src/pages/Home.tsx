@@ -1,6 +1,16 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Zap, Menu, X } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { ArrowRight, CheckCircle2, Zap, Menu, X, Send } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 /**
  * Gentle Order Landing Page
@@ -11,6 +21,61 @@ import { useState } from "react";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    company: "",
+    industry: "",
+    challenge: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSelectChange = (value: string) => {
+    setFormData(prev => ({ ...prev, industry: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    if (
+      !formData.name ||
+      !formData.email ||
+      !formData.company ||
+      !formData.industry ||
+      !formData.challenge
+    ) {
+      toast.error("Please fill in all required fields");
+      setIsSubmitting(false);
+      return;
+    }
+
+    try {
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      setSubmitSuccess(true);
+      toast.success("Thank you! We'll be in touch within 24 hours.");
+      setFormData({
+        name: "",
+        email: "",
+        company: "",
+        industry: "",
+        challenge: "",
+      });
+      setTimeout(() => setSubmitSuccess(false), 5000);
+    } catch (error) {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -38,6 +103,12 @@ export default function Home() {
               className="text-sm font-accent font-medium hover:text-teal transition-colors duration-200"
             >
               Case Studies
+            </a>
+            <a
+              href="#consultation"
+              className="text-sm font-accent font-medium hover:text-teal transition-colors duration-200"
+            >
+              Consultation
             </a>
             <a
               href="#contact"
@@ -82,6 +153,12 @@ export default function Home() {
                 className="block text-sm font-accent font-medium hover:text-teal transition-colors py-2"
               >
                 Case Studies
+              </a>
+              <a
+                href="#consultation"
+                className="block text-sm font-accent font-medium hover:text-teal transition-colors py-2"
+              >
+                Consultation
               </a>
               <a
                 href="#contact"
@@ -609,6 +686,168 @@ export default function Home() {
             >
               Download Our Approach
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Consultation Form Section */}
+      <section
+        id="consultation"
+        className="py-20 md:py-28 bg-gradient-to-br from-slate-dark to-slate-dark/95"
+      >
+        <div className="container max-w-3xl">
+          <div className="space-y-8">
+            <div className="text-center space-y-4">
+              <h2 className="text-cream">Book Your System Audit</h2>
+              <p className="text-lg text-cream/80">
+                Tell us about your transformation challenges. Our team will
+                review your needs and reach out within 24 hours with tailored
+                recommendations.
+              </p>
+            </div>
+
+            {submitSuccess ? (
+              <div className="bg-teal/10 border border-teal/30 rounded-lg p-8 text-center space-y-4">
+                <CheckCircle2 className="h-12 w-12 text-teal mx-auto" />
+                <div>
+                  <h3 className="text-xl font-display font-bold text-cream mb-2">
+                    Thank You!
+                  </h3>
+                  <p className="text-cream/80">
+                    We have received your inquiry. Our team will be in touch
+                    shortly to discuss your transformation roadmap.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleSubmit}
+                className="space-y-6 bg-slate-dark/50 backdrop-blur-sm border border-cream/10 rounded-lg p-8"
+              >
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-sm font-accent font-semibold text-cream">
+                      Full Name *
+                    </label>
+                    <Input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      placeholder="John Smith"
+                      className="bg-cream/10 border-cream/20 text-cream placeholder:text-cream/50 focus:border-teal focus:ring-teal/20"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-sm font-accent font-semibold text-cream">
+                      Email Address *
+                    </label>
+                    <Input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      placeholder="john@company.com"
+                      className="bg-cream/10 border-cream/20 text-cream placeholder:text-cream/50 focus:border-teal focus:ring-teal/20"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-sm font-accent font-semibold text-cream">
+                      Organization *
+                    </label>
+                    <Input
+                      type="text"
+                      name="company"
+                      value={formData.company}
+                      onChange={handleInputChange}
+                      placeholder="Your Organization"
+                      className="bg-cream/10 border-cream/20 text-cream placeholder:text-cream/50 focus:border-teal focus:ring-teal/20"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-sm font-accent font-semibold text-cream">
+                      Industry *
+                    </label>
+                    <Select
+                      value={formData.industry}
+                      onValueChange={handleSelectChange}
+                    >
+                      <SelectTrigger className="bg-cream/10 border-cream/20 text-cream focus:border-teal focus:ring-teal/20">
+                        <SelectValue placeholder="Select your industry" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-slate-dark border-cream/20">
+                        <SelectItem
+                          value="healthcare"
+                          className="text-cream hover:bg-teal/20"
+                        >
+                          Healthcare
+                        </SelectItem>
+                        <SelectItem
+                          value="education"
+                          className="text-cream hover:bg-teal/20"
+                        >
+                          Education
+                        </SelectItem>
+                        <SelectItem
+                          value="saas"
+                          className="text-cream hover:bg-teal/20"
+                        >
+                          B2B SaaS
+                        </SelectItem>
+                        <SelectItem
+                          value="fintech"
+                          className="text-cream hover:bg-teal/20"
+                        >
+                          FinTech
+                        </SelectItem>
+                        <SelectItem
+                          value="other"
+                          className="text-cream hover:bg-teal/20"
+                        >
+                          Other
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-sm font-accent font-semibold text-cream">
+                    Tell us about your transformation challenge *
+                  </label>
+                  <Textarea
+                    name="challenge"
+                    value={formData.challenge}
+                    onChange={handleInputChange}
+                    placeholder="Describe your current system challenges, operational bottlenecks, and transformation goals..."
+                    className="bg-cream/10 border-cream/20 text-cream placeholder:text-cream/50 focus:border-teal focus:ring-teal/20 min-h-32 resize-none"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full bg-teal hover:bg-teal/90 text-slate-dark font-accent font-semibold py-3 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed group"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-slate-dark border-t-transparent rounded-full animate-spin mr-2" />
+                      Submitting...
+                    </>
+                  ) : (
+                    <>
+                      Submit Inquiry
+                      <Send className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    </>
+                  )}
+                </Button>
+              </form>
+            )}
           </div>
         </div>
       </section>
