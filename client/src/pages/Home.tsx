@@ -482,7 +482,7 @@ export default function Home() {
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="h-5 w-5 text-teal-light flex-shrink-0 mt-1" />
                   <span className="text-cream/90">
-                    Compliance alignment with regulatory requirements
+                    Strategic alignment with your long-term business goals
                   </span>
                 </div>
               </div>
