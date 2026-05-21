@@ -34,6 +34,9 @@ export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
+  const [newsletterLoading, setNewsletterLoading] = useState(false);
   const [showExitModal, setShowExitModal] = useState(false);
   const [exitModalEmail, setExitModalEmail] = useState("");
   const [exitModalIndustry, setExitModalIndustry] = useState("");
@@ -91,6 +94,19 @@ export default function Home() {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+
+    setNewsletterLoading(true);
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    setNewsletterLoading(false);
+    setNewsletterSubmitted(true);
+    setNewsletterEmail("");
+    setTimeout(() => setNewsletterSubmitted(false), 3000);
   };
 
   const [formData, setFormData] = useState({
@@ -1156,6 +1172,75 @@ export default function Home() {
           <ChevronUp className="h-6 w-6" />
         </button>
       )}
+
+      {/* Newsletter Section */}
+      <section className="py-20 md:py-28 bg-gradient-to-r from-teal/10 via-teal/5 to-transparent border-t border-teal/20">
+        <div className="container max-w-2xl">
+          <div className="space-y-6">
+            <div className="space-y-3">
+              <h2 className="text-slate-dark">
+                Stay Ahead of Transformation Trends
+              </h2>
+              <p className="text-lg text-slate-medium">
+                Get industry insights, best practices, and transformation
+                strategies delivered to your inbox. Join 500+ leaders in
+                healthcare and education driving digital change.
+              </p>
+            </div>
+
+            {newsletterSubmitted ? (
+              <div className="bg-teal/10 border border-teal/30 rounded-lg p-8 text-center space-y-4">
+                <CheckCircle2 className="h-12 w-12 text-teal mx-auto" />
+                <div>
+                  <h3 className="text-xl font-display font-bold text-slate-dark mb-2">
+                    Welcome to Our Newsletter!
+                  </h3>
+                  <p className="text-slate-medium">
+                    Check your email for confirmation. You'll receive our latest
+                    insights and transformation strategies.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="flex flex-col sm:flex-row gap-3"
+              >
+                <Input
+                  type="email"
+                  value={newsletterEmail}
+                  onChange={e => setNewsletterEmail(e.target.value)}
+                  placeholder="your@company.com"
+                  className="flex-1 bg-white border-border text-slate-dark placeholder:text-slate-medium/50 focus:border-teal focus:ring-teal/20"
+                  required
+                />
+                <Button
+                  type="submit"
+                  disabled={newsletterLoading}
+                  className="bg-teal hover:bg-teal/90 text-slate-dark font-accent font-semibold whitespace-nowrap"
+                >
+                  {newsletterLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Subscribing...
+                    </>
+                  ) : (
+                    <>
+                      Subscribe
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </>
+                  )}
+                </Button>
+              </form>
+            )}
+
+            <p className="text-sm text-slate-medium/70">
+              We respect your privacy. Unsubscribe at any time. No spam, only
+              actionable insights.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="bg-slate-dark text-cream/70 border-t border-slate-medium/30 py-12">
