@@ -30,10 +30,18 @@ import { toast } from "sonner";
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
+
+      // Calculate scroll progress
+      const windowHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      const scrolled = (window.scrollY / windowHeight) * 100;
+      setScrollProgress(scrolled);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -139,6 +147,11 @@ export default function Home() {
           isScrolled ? "shadow-md" : ""
         }`}
       >
+        {/* Reading Progress Bar */}
+        <div
+          className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-teal to-teal/60 transition-all duration-300 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
         <div className="container flex items-center justify-between py-4">
           <div className="text-2xl font-display font-bold text-slate-dark">
             Gentle Order
