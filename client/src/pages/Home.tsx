@@ -16,6 +16,7 @@ import {
   X,
   Send,
   Star,
+  ChevronUp,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
@@ -31,10 +32,12 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
+      setShowBackToTop(window.scrollY > 400);
 
       // Calculate scroll progress
       const windowHeight =
@@ -46,6 +49,11 @@ export default function Home() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -986,6 +994,17 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Back to Top Button */}
+      {showBackToTop && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-8 right-8 z-40 bg-teal hover:bg-teal/90 text-cream rounded-full p-3 shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-110 animate-in fade-in slide-in-from-bottom-4"
+          aria-label="Back to top"
+        >
+          <ChevronUp className="h-6 w-6" />
+        </button>
+      )}
 
       {/* Footer */}
       <footer className="bg-slate-dark text-cream/70 border-t border-slate-medium/30 py-12">
