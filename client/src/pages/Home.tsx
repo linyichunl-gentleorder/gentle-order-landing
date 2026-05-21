@@ -29,6 +29,15 @@ import { toast } from "sonner";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -125,7 +134,11 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+      <nav
+        className={`sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border transition-all duration-300 ${
+          isScrolled ? "shadow-md" : ""
+        }`}
+      >
         <div className="container flex items-center justify-between py-4">
           <div className="text-2xl font-display font-bold text-slate-dark">
             Gentle Order
@@ -163,7 +176,13 @@ export default function Home() {
             </a>
           </div>
           <div className="hidden md:block">
-            <Button className="bg-teal hover:bg-teal/90 text-cream font-accent font-semibold transition-all duration-200 hover:shadow-lg">
+            <Button
+              onClick={() => {
+                const element = document.getElementById("consultation");
+                element?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="bg-teal hover:bg-teal/90 text-cream font-accent font-semibold transition-all duration-200 hover:shadow-lg"
+            >
               Schedule Consultation
             </Button>
           </div>
@@ -211,7 +230,14 @@ export default function Home() {
               >
                 Contact
               </a>
-              <Button className="w-full bg-teal hover:bg-teal/90 text-cream font-accent font-semibold">
+              <Button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  const element = document.getElementById("consultation");
+                  element?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="w-full bg-teal hover:bg-teal/90 text-cream font-accent font-semibold"
+              >
                 Schedule Consultation
               </Button>
             </div>

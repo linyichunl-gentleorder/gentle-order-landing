@@ -121,6 +121,9 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   .font-display {
     font-family: "Playfair Display", serif;
   }
